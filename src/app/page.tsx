@@ -1,3 +1,4 @@
+import styles from "./page.module.css";
 import { ThemeToggle } from "./theme-toggle";
 import { workHistory, type Job, type Role } from "./work-history";
 
@@ -34,24 +35,26 @@ function YearMonth({ value }: { value: string }) {
 
 function DateRange({ start, end }: { start: string; end?: string }) {
   return (
-    <p className="text-sm leading-6 text-muted tabular-nums sm:text-right">
+    <p className={styles.dates}>
       <YearMonth value={start} />
       {" – "}
       {end ? (
         <YearMonth value={end} />
       ) : (
-        <span className="font-semibold text-accent">Present</span>
+        <span className={styles.present}>Present</span>
       )}
     </p>
   );
 }
 
-const ROW =
-  "relative pl-8 sm:grid sm:grid-cols-[9.5rem_1fr] sm:gap-x-16 sm:pl-0";
-const RAIL = "absolute -bottom-3 left-[5px] w-0.5 sm:left-[11.5rem]";
-
 /** What the line below a role leads to. */
 type Connector = "promotion" | "job" | "none";
+
+const SPACING: Record<Connector, string> = {
+  promotion: styles.beforePromotion,
+  job: styles.beforeJob,
+  none: "",
+};
 
 function RoleEntry({
   role,
@@ -66,46 +69,35 @@ function RoleEntry({
   const isCurrent = !role.end;
   const Heading = isGrouped ? "h4" : "h3";
 
-  let dot = "border-muted bg-background";
-  if (isCurrent) dot = "border-accent bg-accent";
-  else if (isGrouped) dot = "border-accent bg-background";
+  let dotVariant = "";
+  if (isCurrent) dotVariant = styles.currentDot;
+  else if (isGrouped) dotVariant = styles.groupedDot;
 
   return (
-    <div
-      className={`${ROW} ${{ promotion: "pb-10", job: "pb-14", none: "" }[connector]}`}
-    >
-      {connector !== "none" && (
-        <span
-          aria-hidden
-          className={`${RAIL} top-3 ${connector === "promotion" ? "bg-accent" : "bg-rail"}`}
-        />
-      )}
-      <span
-        aria-hidden
-        className={`absolute top-1.5 left-0 size-3 rounded-full border-2 sm:left-[calc(11.5rem-5px)] ${dot}`}
-      />
+    <div className={`${styles.row} ${SPACING[connector]}`}>
+      {connector !== "none" && <span aria-hidden className={styles.rail} />}
+      <span aria-hidden className={`${styles.dot} ${dotVariant}`} />
 
       <DateRange start={role.start} end={role.end} />
 
-      <div className="mt-1 sm:mt-0">
-        <Heading className="font-display text-xl leading-6 font-semibold">
-          {role.title}
-        </Heading>
+      <div className={styles.details}>
+        <Heading className={styles.role}>{role.title}</Heading>
         {!isGrouped && (
-          <p className="mt-1">
-            {job.company} <span className="text-muted">({job.location})</span>
+          <p className={styles.employer}>
+            {job.company}{" "}
+            <span className={styles.location}>({job.location})</span>
           </p>
         )}
         {role.highlights && (
-          <ul className="mt-4 list-disc space-y-2 pl-4 leading-relaxed marker:text-muted">
+          <ul className={styles.highlights}>
             {role.highlights.map((highlight) => (
               <li key={highlight}>{highlight}</li>
             ))}
           </ul>
         )}
         {role.tech && (
-          <p className="mt-4 text-sm leading-relaxed text-muted">
-            <span className="sr-only">Tech used: </span>
+          <p className={styles.tech}>
+            <span className={styles.visuallyHidden}>Tech used: </span>
             {role.tech.join(", ")}
           </p>
         )}
@@ -135,13 +127,11 @@ function JobEntry({
 
   return (
     <li>
-      <div className={`${ROW} pb-6`}>
-        {!isFirst && <span aria-hidden className={`${RAIL} top-0 bg-rail`} />}
-        <h3 className="font-display text-2xl leading-7 font-bold sm:col-start-2">
+      <div className={`${styles.row} ${styles.companyRow}`}>
+        {!isFirst && <span aria-hidden className={styles.rail} />}
+        <h3 className={styles.company}>
           {job.company}{" "}
-          <span className="font-sans text-base font-normal text-muted">
-            ({job.location})
-          </span>
+          <span className={styles.companyLocation}>({job.location})</span>
         </h3>
       </div>
       <ol>
@@ -161,24 +151,20 @@ function JobEntry({
 
 export default function Home() {
   return (
-    <main className="relative px-6">
+    <main className={styles.page}>
       <ThemeToggle />
-      <header className="flex min-h-[78svh] flex-col items-center justify-center py-20 text-center">
-        <h1 className="font-display text-[clamp(3.25rem,13vw,9rem)] leading-[0.9] font-bold tracking-[-0.04em] text-balance">
-          Aaron Dunphy
-        </h1>
-        <p className="mt-6 text-lg text-balance text-muted sm:mt-8 sm:text-2xl">
-          Software Engineer based in Essex
-        </p>
-        <nav aria-label="Social profiles" className="mt-6 sm:mt-8">
-          <ul className="flex flex-wrap justify-center gap-x-5 sm:gap-x-8">
+      <header className={styles.intro}>
+        <h1 className={styles.name}>Aaron Dunphy</h1>
+        <p className={styles.tagline}>Software Engineer based in Essex</p>
+        <nav aria-label="Social profiles">
+          <ul className={styles.socials}>
             {SOCIALS.map(({ name, href }) => (
               <li key={name}>
                 <a
                   href={href}
                   target="_blank"
                   rel="me noopener noreferrer"
-                  className="inline-block rounded-sm py-2 font-medium underline decoration-muted decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className={styles.socialLink}
                 >
                   {name}
                 </a>
@@ -188,14 +174,8 @@ export default function Home() {
         </nav>
       </header>
 
-      <section
-        aria-labelledby="work-history"
-        className="mx-auto max-w-3xl pb-28"
-      >
-        <h2
-          id="work-history"
-          className="mb-10 font-display text-3xl font-bold tracking-tight sm:mb-14 sm:pl-[13.5rem]"
-        >
+      <section aria-labelledby="work-history" className={styles.history}>
+        <h2 id="work-history" className={styles.historyHeading}>
           Work history
         </h2>
         <ol>

@@ -1,0 +1,50 @@
+.toggle {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.toggle:hover {
+  color: var(--accent);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+/* Moon in light mode, sun in dark mode. */
+.sun {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sun {
+    display: block;
+  }
+
+  :root:not([data-theme="light"]) .moon {
+    display: none;
+  }
+}
+
+:root[data-theme="dark"] .sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .moon {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .toggle {
+    top: 1.5rem;
+    right: 1.5rem;
+  }
+}

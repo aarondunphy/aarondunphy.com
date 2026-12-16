@@ -1,17 +1,4 @@
-@import "tailwindcss";
-
 /* The system setting applies until the visitor uses the toggle. */
-@custom-variant dark {
-  @media (prefers-color-scheme: dark) {
-    &:where(:root:not([data-theme="light"]) *) {
-      @slot;
-    }
-  }
-  &:where([data-theme="dark"] *) {
-    @slot;
-  }
-}
-
 :root {
   color-scheme: light dark;
   --background: light-dark(#f3f6f8, #0d1a22);
@@ -19,6 +6,8 @@
   --muted: light-dark(#526773, #94a9b5);
   --rail: light-dark(#cbd6dc, #2a3d49);
   --accent: light-dark(#c2410c, #fb8a4c);
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
 }
 
 :root[data-theme="light"] {
@@ -29,18 +18,44 @@
   color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-rail: var(--rail);
-  --color-accent: var(--accent);
-  --font-sans: var(--font-geist);
-  --font-display: var(--font-bricolage);
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-sans);
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+svg {
+  display: block;
 }

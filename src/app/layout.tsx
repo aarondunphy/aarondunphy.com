@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${geist.variable} ${bricolage.variable} antialiased`}>
+    <html lang="en-GB" className={`${geist.variable} ${bricolage.variable}`}>
       <body>{children}</body>
     </html>
   );
