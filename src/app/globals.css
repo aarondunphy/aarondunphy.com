@@ -1,22 +1,32 @@
 @import "tailwindcss";
 
-:root {
-  color-scheme: light dark;
-  --background: #f3f6f8;
-  --foreground: #10222e;
-  --muted: #526773;
-  --rail: #cbd6dc;
-  --accent: #c2410c;
+/* The system setting applies until the visitor uses the toggle. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+  &:where([data-theme="dark"] *) {
+    @slot;
+  }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0d1a22;
-    --foreground: #e6eef2;
-    --muted: #94a9b5;
-    --rail: #2a3d49;
-    --accent: #fb8a4c;
-  }
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#f3f6f8, #0d1a22);
+  --foreground: light-dark(#10222e, #e6eef2);
+  --muted: light-dark(#526773, #94a9b5);
+  --rail: light-dark(#cbd6dc, #2a3d49);
+  --accent: light-dark(#c2410c, #fb8a4c);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 @theme inline {

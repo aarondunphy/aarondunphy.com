@@ -1,6 +1,20 @@
+import { ThemeToggle } from "./theme-toggle";
 import { workHistory, type Job, type Role } from "./work-history";
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
 
 const SOCIALS = [
   { name: "Twitter", href: "https://twitter.com/aarondunphy" },
@@ -23,12 +37,17 @@ function DateRange({ start, end }: { start: string; end?: string }) {
     <p className="text-sm leading-6 text-muted tabular-nums sm:text-right">
       <YearMonth value={start} />
       {" – "}
-      {end ? <YearMonth value={end} /> : <span className="font-semibold text-accent">Present</span>}
+      {end ? (
+        <YearMonth value={end} />
+      ) : (
+        <span className="font-semibold text-accent">Present</span>
+      )}
     </p>
   );
 }
 
-const ROW = "relative pl-8 sm:grid sm:grid-cols-[9.5rem_1fr] sm:gap-x-16 sm:pl-0";
+const ROW =
+  "relative pl-8 sm:grid sm:grid-cols-[9.5rem_1fr] sm:gap-x-16 sm:pl-0";
 const RAIL = "absolute -bottom-3 left-[5px] w-0.5 sm:left-[11.5rem]";
 
 /** What the line below a role leads to. */
@@ -52,7 +71,9 @@ function RoleEntry({
   else if (isGrouped) dot = "border-accent bg-background";
 
   return (
-    <div className={`${ROW} ${{ promotion: "pb-10", job: "pb-14", none: "" }[connector]}`}>
+    <div
+      className={`${ROW} ${{ promotion: "pb-10", job: "pb-14", none: "" }[connector]}`}
+    >
       {connector !== "none" && (
         <span
           aria-hidden
@@ -67,7 +88,9 @@ function RoleEntry({
       <DateRange start={role.start} end={role.end} />
 
       <div className="mt-1 sm:mt-0">
-        <Heading className="font-display text-xl leading-6 font-semibold">{role.title}</Heading>
+        <Heading className="font-display text-xl leading-6 font-semibold">
+          {role.title}
+        </Heading>
         {!isGrouped && (
           <p className="mt-1">
             {job.company} <span className="text-muted">({job.location})</span>
@@ -91,7 +114,15 @@ function RoleEntry({
   );
 }
 
-function JobEntry({ job, isFirst, isLast }: { job: Job; isFirst: boolean; isLast: boolean }) {
+function JobEntry({
+  job,
+  isFirst,
+  isLast,
+}: {
+  job: Job;
+  isFirst: boolean;
+  isLast: boolean;
+}) {
   const afterJob: Connector = isLast ? "none" : "job";
 
   if (job.roles.length === 1) {
@@ -108,7 +139,9 @@ function JobEntry({ job, isFirst, isLast }: { job: Job; isFirst: boolean; isLast
         {!isFirst && <span aria-hidden className={`${RAIL} top-0 bg-rail`} />}
         <h3 className="font-display text-2xl leading-7 font-bold sm:col-start-2">
           {job.company}{" "}
-          <span className="font-sans text-base font-normal text-muted">({job.location})</span>
+          <span className="font-sans text-base font-normal text-muted">
+            ({job.location})
+          </span>
         </h3>
       </div>
       <ol>
@@ -128,7 +161,8 @@ function JobEntry({ job, isFirst, isLast }: { job: Job; isFirst: boolean; isLast
 
 export default function Home() {
   return (
-    <main className="px-6">
+    <main className="relative px-6">
+      <ThemeToggle />
       <header className="flex min-h-[78svh] flex-col items-center justify-center py-20 text-center">
         <h1 className="font-display text-[clamp(3.25rem,13vw,9rem)] leading-[0.9] font-bold tracking-[-0.04em] text-balance">
           Aaron Dunphy
@@ -154,7 +188,10 @@ export default function Home() {
         </nav>
       </header>
 
-      <section aria-labelledby="work-history" className="mx-auto max-w-3xl pb-28">
+      <section
+        aria-labelledby="work-history"
+        className="mx-auto max-w-3xl pb-28"
+      >
         <h2
           id="work-history"
           className="mb-10 font-display text-3xl font-bold tracking-tight sm:mb-14 sm:pl-[13.5rem]"
